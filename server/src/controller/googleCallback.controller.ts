@@ -41,7 +41,7 @@ export async function googleCallback(req: Request, res: Response) {
         email: userInDb.email,
         role: userInDb.role,
       };
-      
+
       if (!userInDb?.google_id)
         userData = await linkGoogleToExistingUser(email, googleId);
     } else {
@@ -53,8 +53,9 @@ export async function googleCallback(req: Request, res: Response) {
       role: userData.role,
     });
     return res
-      .status(200)
-      .json({ success: true, message: "Google sign in successful." });
+      .redirect(
+        `${process.env.CLIENT_URL ?? "http://localhost:5173/"}verifyAuth`,
+      );
   } catch (error) {
     logger.error(error, "Google callback error.");
     return res.status(500).json({

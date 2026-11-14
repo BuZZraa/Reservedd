@@ -14,13 +14,13 @@ export async function login(req: Request, res: Response) {
     const { email, password } = req.body;
     const user = await checkUserExists(email);
     if (!user) {
-      return res.status(401).json({ message: "Invalid email or password" });
+      return res.status(401).json({ message: "Invalid email or password." });
     }
 
     if (isAccountLocked(user.lock_until)) {
       return res
         .status(429)
-        .json({ messsage: "Too many login attempts. Please try again later." });
+        .json({ message: "Too many login attempts. Please try again later." });
     }
 
     const validatePassword = await bcrypt.compare(password, user.password_hash);
@@ -36,7 +36,7 @@ export async function login(req: Request, res: Response) {
         });
       }
 
-      return res.status(401).json({ message: "Invalid email or password" });
+      return res.status(401).json({ message: "Invalid email or password." });
     }
 
     await resetLoginAttempts(email);

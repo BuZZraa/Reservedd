@@ -5,7 +5,7 @@ import bcrypt from "bcrypt";
 
 export async function register(req: Request, res: Response) {
   try {
-    const { name, email, password } = req.body;
+    const { fullName, email, password } = req.body;
     const hashedPassword = await bcrypt.hash(password, 10);
     const userExists = await checkUserExists(email);
     if (userExists) {
@@ -17,10 +17,10 @@ export async function register(req: Request, res: Response) {
         });
     }
 
-    await registerUser(name, email, hashedPassword);
+    await registerUser(fullName, email, hashedPassword);
     return res
       .status(201)
-      .json({ success: true, message: "User registered successfully." });
+      .json({ success: true, message: "Account created successfully." });
   } catch (error) {
     logger.error(error, "Failed to register user.");
     return res.status(500).json({

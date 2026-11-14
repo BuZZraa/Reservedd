@@ -1,0 +1,35 @@
+import axios from "axios";
+
+const apiBaseUrl = import.meta.env.VITE_API_URL;
+
+if (!apiBaseUrl) {
+  throw new Error("Vite api url is missing.");
+}
+
+function getCookie(name: string) {
+  const cookie = document.cookie
+    .split("; ")
+    .find((item) => item.startsWith(`${name}=`));
+  return cookie ? decodeURIComponent(cookie.split("=")[1]) : "";
+}
+
+const api = axios.create({
+  baseURL: apiBaseUrl,
+  withCredentials: true,
+  timeout: 5000
+});
+
+api.interceptors.request.use((config) => {
+  const method = (config.method || "get").toUpperCase();
+  if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+    const csrfToken = getCookie("csrf_token");
+    if (csrfToken) {
+      config.headers = config.headers || {};
+      config.headers["x-csrf-token"] = csrfToken;
+    }
+  }
+
+  return config;
+});
+
+export default api;

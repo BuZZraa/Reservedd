@@ -34,6 +34,7 @@ const authLimiter = rateLimit({
 app.disable("x-powered-by");
 
 const port = process.env.PORT || 5000;
+const allowedOrigins = process.env.CORS_ALLOWED_ORIGINS?.split(",") || [];
 
 // Configure CORS to allow cross-origin requests with credentials (cookies).
 // Requests without an Origin header are allowed.
@@ -42,8 +43,14 @@ app.use(
     credentials: true,
     origin(requestOrigin, callback) {
       if (!requestOrigin) {
-        callback(null, true);
+        return callback(null, true);
       }
+
+      if (allowedOrigins.includes(requestOrigin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Not allowed by CORS"));
     },
   }),
 );
