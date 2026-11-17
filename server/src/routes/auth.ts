@@ -9,18 +9,30 @@ import { requireAccessAuth, requireCsrf } from "../middlewares/auth.js";
 import { googleCallback } from "../controller/googleCallback.controller.js";
 import { refresh } from "../controller/refresh.controller.js";
 import { verifyUser } from "../controller/verifyUser.controller.js";
+import { rateLimit } from "express-rate-limit";
 
 export const authRouter = Router();
 
-authRouter.post("/register", validateBody(registerUserSchema), register);
+// Authentication rate limiter
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // Time window: 15 minutes
+  max: 10, // Maximum 10 requests per IP within the time window
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    message: "Too many requests, please try again later",
+  },
+});
 
-authRouter.post("/login", validateBody(loginUserSchema), login);
+authRouter.post("/register", authLimiter, validateBody(registerUserSchema), register);
+
+authRouter.post("/login", authLimiter, validateBody(loginUserSchema), login);
 
 authRouter.post("/logout", requireCsrf, logout);
 
-authRouter.get("/google", google);
+authRouter.get("/google", authLimiter, google);
 
-authRouter.get("/google/callback", googleCallback);
+authRouter.get("/google/callback", authLimiter, googleCallback);
 
 authRouter.post("/refresh", requireCsrf, refresh);
 

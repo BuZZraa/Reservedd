@@ -6,7 +6,6 @@ import { AuthenticatedRequest } from "../types/authtypes.js";
 export function requireCsrf(req: Request, res: Response, next: NextFunction) {
   const csrfCookie = req.cookies?.[CSRF_TOKEN_NAME];
   const csrfHeader = req.header("x-csrf-token");
-
   if (!csrfCookie || !csrfHeader || csrfCookie !== csrfHeader) {
     return res.status(403).json({
       message: "Invalid or missing CSRF token.",

@@ -19,17 +19,6 @@ const apiLimiter = rateLimit({
   }, // Response sent when the limit is exceeded
 });
 
-// Authentication rate limiter
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // Time window: 15 minutes
-  max: 10, // Maximum 10 requests per IP within the time window
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: {
-    message: "Too many requests, please try again later",
-  },
-});
-
 // Disable the X-Powered-By response header to avoid exposing that the backend uses Express.
 app.disable("x-powered-by");
 
@@ -59,7 +48,6 @@ app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use("/api", apiLimiter);
-app.use("/api/auth", authLimiter);
 app.use("/api", apiRouter);
 
 app.listen(port, () => {
