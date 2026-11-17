@@ -24,6 +24,7 @@ import { loginUserSchema } from "@/schemas/loginUserSchema";
 import { ZodError } from "zod";
 import api from "@/lib/api";
 import axios from "axios";
+import { useAuthStore } from "@/store/authStore";
 
 function LoginPage() {
   const [userDetails, setUserDetails] = useState<LoginDetailsType>({
@@ -36,6 +37,7 @@ function LoginPage() {
   const [errors, setErrors] = useState<FormErrorsType>([]);
   const emailError = errors.find((error) => error.path === "email");
   const passwordError = errors.find((error) => error.path === "password");
+  const { setUser } = useAuthStore();
   const navigate = useNavigate();
 
   function handleTextChange(
@@ -68,14 +70,10 @@ function LoginPage() {
       const response = await api.post("/api/auth/login", {
         ...userDetails,
       });
-      await new Promise((resolve) => {
-        setTimeout(async () => {
-          resolve(true);
-        }, 5000);
-      });
-      const { success } = response.data;
+      const { success, user } = response.data;
       if (success) {
         navigate("/");
+        setUser(user);
       }
     } catch (error) {
       console.error("Login error: ", error);

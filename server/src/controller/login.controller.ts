@@ -44,9 +44,15 @@ export async function login(req: Request, res: Response) {
       id: user.id,
       role: user.role,
     });
-    return res
-      .status(200)
-      .json({ success: true, message: "User logged in successfully." });
+    return res.status(200).json({
+      success: true,
+      message: "User logged in successfully.",
+      user: {
+        id: user.id,
+        role: user.role,
+        name: user.name
+      },
+    });
   } catch (error) {
     logger.error(error, "Login Failed!");
     return res.status(500).json({

@@ -33,7 +33,7 @@ export async function checkUserExists(email: string): Promise<UserRow | null> {
 export async function checkUserExistsById(id: string) {
   const result = await pool.query(
     `
-    SELECT id, name, email, role
+    SELECT id, name, role
     FROM users
     WHERE id = $1 
     `,

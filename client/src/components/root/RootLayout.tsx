@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/sonner";
 import Footer from "./Footer";
 
 function RootLayout() {
+
   return (
     <div className="flex min-h-screen flex-col">
       <Header />

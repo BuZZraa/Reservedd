@@ -1,8 +1,11 @@
 import { Link } from "react-router";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
+import { useAuthStore } from "@/store/authStore";
 
 function Footer() {
+  const { isAuthenticated } = useAuthStore();
+
   return (
     <footer className="p-10 bg-[#FAFAFA]">
       <div className="flex flex-col gap-6 justify-between pb-10 text-center sm:flex-row sm:text-start">
@@ -116,12 +119,16 @@ function Footer() {
             <li className="transition-all duration-200 hover:scale-105 hover:underline hover:cursor-pointer">
               My Bookings
             </li>
-            <li className="transition-all duration-200 hover:scale-105 hover:underline hover:cursor-pointer">
-              Sign In
-            </li>
-            <li className="transition-all duration-200 hover:scale-105 hover:underline hover:cursor-pointer">
-              Create Account
-            </li>
+            {!isAuthenticated && (
+              <>
+                <li className="transition-all duration-200 hover:scale-105 hover:underline hover:cursor-pointer">
+                  Sign In
+                </li>
+                <li className="transition-all duration-200 hover:scale-105 hover:underline hover:cursor-pointer">
+                  Create Account
+                </li>
+              </>
+            )}
           </ul>
         </div>
         <div className="flex flex-col gap-2">
