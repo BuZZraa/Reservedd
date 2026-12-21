@@ -7,7 +7,8 @@ export function validateBody(schema: z.ZodType) {
       const validationResult = schema.safeParse(req.body);
       if (!validationResult.success) {
         return res.status(400).json({
-          message: "Invalid register data.",
+          success: false,
+          message: "Data validation failed.",
           errors: validationResult.error.issues.map((issue) => ({
             field: issue.path.join("."),
             message: issue.message,

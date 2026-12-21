@@ -1,4 +1,4 @@
-import { createBrowserRouter, redirect, RouterProvider } from "react-router";
+import { createBrowserRouter, RouterProvider } from "react-router";
 import HomePage from "./pages/HomePage";
 import RootLayout from "./components/root/RootLayout";
 import RegisterPage from "./pages/RegisterPage";
